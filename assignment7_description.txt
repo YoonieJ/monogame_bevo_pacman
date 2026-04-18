@@ -1,0 +1,143 @@
+Bevo: The Rivalry Run
+Assignment 7 Project Description
+
+1. Project Overview
+
+Bevo: The Rivalry Run is a top-down MonoGame maze game. The player controls Bevo, collects footballs, avoids rival mascots, and uses power-ups to temporarily make the rivals vulnerable. The game includes a start screen, pause state, win screen, lose screen, score tracking, high score tracking, lives, elapsed time, sound effects, custom fonts, animated pickups, rival sprites, and a gameplay HUD.
+
+2. Main Game Functionality
+
+- The maze is built from a tile grid, where wall tiles block movement and path tiles are walkable.
+- Football collectibles are placed on reachable path tiles.
+- Power-ups are placed in fixed reachable locations.
+- Bevo can move through the maze and collides with walls.
+- Four rivals spawn in the maze: two OU pony rivals and two A&M dog rivals.
+- Rivals move through the maze, choose valid directions, and react to Bevo's position.
+- OU rivals chase Bevo's current position.
+- A&M rivals predict ahead based on Bevo's movement direction.
+- The HUD displays score, lives, footballs left, power-up time, elapsed time, and rival count.
+- The game plays sound effects for running, power-ups, hits, and vulnerable-rival collisions.
+
+3. Rules Of Play
+
+- Press Enter or Space on the title screen to start.
+- Move Bevo with WASD or the arrow keys.
+- Collect footballs to earn points.
+- Avoid rivals while they are in their normal state.
+- Collect power-ups to make all rivals vulnerable for a limited time.
+- Touching a vulnerable rival gives bonus points and sends that rival back to its spawn point.
+- Touching a normal rival costs one life and resets Bevo and the rivals.
+- Press P to pause or resume during gameplay.
+- Press Escape to quit the game.
+
+4. Scoring
+
+- Football collectible: 10 points
+- Power-up pickup: 50 points
+- Vulnerable rival collision: 200 points
+
+The game also tracks the highest score reached during the current run of the program.
+
+5. Win And Lose Conditions
+
+Win condition:
+The player wins by collecting every football in the maze.
+
+Lose condition:
+The player loses when Bevo's lives reach zero after touching non-vulnerable rivals.
+
+After winning or losing, the game displays the final score, high score, and final time. Pressing Enter or Space starts a new round.
+
+6. Power-Up And Rival Behavior
+
+Power-ups make all rivals vulnerable for a short time. During vulnerable mode, rivals are tinted blue so the player can tell they are safe to attack.
+
+When the power-up timer is almost finished, the rivals flash as a warning. This helps the player know that the enemies are about to return to normal danger mode.
+
+After Bevo eats a vulnerable rival, that rival returns to its spawn point. After Bevo loses a life, Bevo and all rivals reset. Rivals also have a short respawn grace period so Bevo does not get hit repeatedly right after a reset.
+
+7. Included Classes
+
+Program.cs
+- Starts the MonoGame application and creates the Game1 instance.
+
+Game1.cs
+- Acts as the main game controller.
+- Loads content, creates new sessions, updates gameplay, handles input, checks collisions, tracks timers, updates the HUD, handles win/lose states, and draws the world and overlays.
+
+Core/Animation.cs
+- Handles simple frame timing for Bevo's movement animation and pickup pulsing.
+
+Core/GameState.cs
+- Stores the current screen state and changes between start, gameplay, pause, win, and lose states.
+
+Core/ScreenType.cs
+- Defines the possible game screens.
+
+Entities/Player.cs
+- Represents Bevo.
+- Handles keyboard movement, wall collisions, sprite direction, score, lives, and resetting to spawn.
+
+Entities/Enemy.cs
+- Represents OU and A&M rivals.
+- Handles rival type, spawn position, movement decisions, wall collision checks, vulnerability, warning flashes, respawn grace, and draw tinting.
+
+Entities/Collectible.cs
+- Represents football pickups.
+- Handles collection state, point value, animation, and drawing.
+
+Entities/PowerUp.cs
+- Represents power-up pickups.
+- Handles activation state, duration, animation, and drawing.
+
+World/Maze.cs
+- Builds the field from a grid.
+- Creates wall rectangles, places spawns, creates collectibles and power-ups, and draws the field tiles.
+
+World/Tile.cs
+- Stores each tile's grid position, pixel bounds, and wall/path type.
+
+UI/HUD.cs
+- Draws the top HUD with score, lives, footballs left, power-up timer, elapsed time, and rival count.
+
+8. Unexpected Challenges
+
+Enemy behavior:
+One challenge was making the rival movement feel active without making the game impossible. The final version gives OU and A&M rivals different targeting behavior and different decision timing so they do not all feel identical.
+
+Power-up readability:
+Another challenge was making power-up mode clear to the player. The enemies needed a visible vulnerable color, a warning flash when the timer was almost out, and a short respawn grace period so collisions felt fair.
+
+Sound timing:
+The running sound needed careful handling so it only plays while Bevo is moving. It pauses when Bevo stops or the game is paused, and it stops on the win or lose screens.
+
+HUD and screen layout:
+The HUD and overlay screens needed small layout adjustments because the game uses multiple fonts and several status values. The final HUD keeps the important game information visible during play.
+
+9. Group Member Contributions
+
+Yoon Jang
+- Served as the main project integrator and completed most of the core game implementation.
+- Created and connected the main gameplay structure, including Game1, the player, enemies, collectibles, power-ups, maze tiles, game states, animation helper, and HUD.
+- Implemented the maze-based gameplay systems: wall collision, player movement, rival movement, collectible placement, power-up placement, scoring, lives, win/lose flow, restart flow, and pause behavior.
+- Added and connected the mascot sprite assets for Bevo, OU ponies, and A&M dogs, including left/right facing sprite behavior.
+- Refactored and cleaned the project after features were added by removing unused code, improving comments, organizing helper methods, and preparing the README and final project description.
+
+Yushin Chen
+- Worked on the game's visual presentation through the imported custom fonts.
+- Updated the title and body text to use the Mario Kart and Minecraft font assets instead of relying only on the default font.
+- Added the enemy warning flash behavior during power-up mode, so rivals visibly flash when the timer is under about 2 seconds.
+- Improved player feedback by making the end of vulnerable mode easier to notice before the enemies become dangerous again.
+
+Tarun Manoharan
+- Added the main gameplay sound effects and connected them to the content pipeline.
+- Implemented audio feedback for running, collecting a power-up, getting hit by a normal rival, and hitting a vulnerable rival.
+- Helped tune minor details related to the vulnerable enemy warning state.
+- Contributed to making the game feel more responsive and complete through sound timing and event-based audio cues.
+
+Sahir Lakhani
+- Improved the enemy vulnerability visuals so vulnerable rivals display more clearly and consistently.
+- Added the DrawCenteredTitle method, which made the title screen text cleaner and better aligned.
+- Added high score tracking so the game records the best score during the current run.
+- Added the rival count column to the HUD, giving the player more useful status information during gameplay.
+- Worked across the enemy, main game, and HUD code to improve the polish of the visual state and on-screen information.
